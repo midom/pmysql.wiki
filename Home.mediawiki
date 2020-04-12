@@ -19,6 +19,9 @@ It also allows to tag output of each query by specifying tags:
 Or with -x:
  host:port tag query
 
+You can construct pipelines with it:
+ list-servers | pmysql "SELECT CONCAT ('KILL ',id) FROM information_Schema.processlist" | pmysql
+
 == Output ==
 It also supports multiple output modes:
 
