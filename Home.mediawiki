@@ -24,7 +24,7 @@ You can construct pipelines with it:
     SELECT CONCAT ('KILL ',id) 
     FROM information_Schema.processlist
     WHERE user='baduser'
-    " | pmysql
+    " | pmysql -
 
 == Output ==
 It also supports multiple output modes:
@@ -36,4 +36,4 @@ It also supports multiple output modes:
 == Performance ==
 Default execution mode uses a thread pool of workers, all of them running things in parallel. 
 
-There is also super-fast mode which uses async client in [https://github.com/facebook/mysql-5.6]
+There is also super-fast mode (-Z) which uses async client in [https://github.com/facebook/mysql-5.6]
