@@ -21,7 +21,9 @@ Or with -x:
 
 You can construct pipelines with it:
  list-servers | pmysql "SELECT CONCAT ('KILL ',id) 
-    FROM information_Schema.processlist" | pmysql
+    FROM information_Schema.processlist
+    WHERE user='baduser'
+    " | pmysql
 
 == Output ==
 It also supports multiple output modes:
