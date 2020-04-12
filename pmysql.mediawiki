@@ -1,0 +1,29 @@
+pmysql allows you to query multiple servers at once
+
+== Input ==
+standard way to use it is:
+
+ echo hosts | pmysql "query"
+
+You always need to specify a default query, even if you later will be overriding it in the input.
+
+It supports extended input modes, where input is tab-separated:
+
+ host:port
+ host:port query
+ host:port db query
+
+It also allows to tag output of each query by specifying tags:
+ host:port tag db query
+
+Or with -x:
+ host:port tag query
+
+== Output ==
+It also supports multiple output modes:
+
+* By default it will output tab-separated fields, with fields escaped
+* -G will output line-per-field
+* -D will prepend each field with field name
+
+ 
